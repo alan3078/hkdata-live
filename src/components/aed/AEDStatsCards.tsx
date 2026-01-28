@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/chip";
 import type { ParsedAEDData } from "@/types/aed";
 import { Activity, Clock, AlertTriangle, TrendingUp } from "lucide-react";
 import { useMemo } from "react";
@@ -73,9 +73,9 @@ export function AEDStatsCards({ data, updateTime }: AEDStatsCardsProps) {
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{stats.avgT3} 分鐘</div>
-          <Badge variant={stats.avgT3 > 60 ? "warning" : "success"}>
+          <Chip variant={stats.avgT3 > 60 ? "warning" : "success"}>
             {stats.avgT3 > 60 ? "較長等候" : "正常"}
-          </Badge>
+          </Chip>
         </CardContent>
       </Card>
 
@@ -101,9 +101,9 @@ export function AEDStatsCards({ data, updateTime }: AEDStatsCardsProps) {
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold">{stats.criticalHospitals}</div>
-          <Badge variant={stats.criticalHospitals > 0 ? "critical" : "success"}>
+          <Chip variant={stats.criticalHospitals > 0 ? "critical" : "success"}>
             {stats.criticalHospitals > 0 ? "需注意" : "正常"}
-          </Badge>
+          </Chip>
         </CardContent>
       </Card>
     </div>

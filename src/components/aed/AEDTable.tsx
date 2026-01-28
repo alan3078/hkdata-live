@@ -1,6 +1,6 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/chip";
 import {
   Table,
   TableBody,
@@ -169,58 +169,58 @@ export function AEDTable({ data }: AEDTableProps) {
                 </div>
               </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={
                   hospital.t1wt.includes("搶救") ? "critical" : "success"
                 }
               >
                 {hospital.t1wt}
-              </Badge>
+              </Chip>
             </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={
                   hospital.t2wt.includes("搶救") ? "critical" : "success"
                 }
               >
                 {hospital.t2wt}
-              </Badge>
+              </Chip>
             </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={getSeverityBadgeVariant(
                   getWaitTimeSeverity(hospital.t3p50Minutes)
                 )}
               >
                 {hospital.t3p50}
-              </Badge>
+              </Chip>
             </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={getSeverityBadgeVariant(
                   getWaitTimeSeverity(hospital.t3p95Minutes)
                 )}
               >
                 {hospital.t3p95}
-              </Badge>
+              </Chip>
             </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={getSeverityBadgeVariant(
                   getWaitTimeSeverity(hospital.t45p50Minutes)
                 )}
               >
                 {hospital.t45p50}
-              </Badge>
+              </Chip>
             </TableCell>
             <TableCell>
-              <Badge
+              <Chip
                 variant={getSeverityBadgeVariant(
                   getWaitTimeSeverity(hospital.t45p95Minutes)
                 )}
               >
                 {hospital.t45p95}
-              </Badge>
+              </Chip>
             </TableCell>
           </TableRow>
         );

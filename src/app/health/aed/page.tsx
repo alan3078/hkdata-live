@@ -4,9 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { AEDTable } from "@/components/aed/AEDTable";
 import { AEDStatsCards } from "@/components/aed/AEDStatsCards";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Select, SelectItem } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { useAEDData } from "@/hooks/useAEDData";
 import { AlertCircle, Loader2, Search } from "lucide-react";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 
@@ -15,6 +18,15 @@ export default function AEDPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [showCriticalOnly, setShowCriticalOnly] = useState(false);
   const [showHighWaitTime, setShowHighWaitTime] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [maxWaitTime, setMaxWaitTime] = useState(0);
+
+  useEffect(() => {
+    if (data) {
+      const maxVal = Math.max(...data.waitTime.map(h => h.t45p50Minutes || 0));
+      setMaxWaitTime(maxVal);
+    }
+  }, [data]);
 
   const filteredData = useMemo(() => {
     if (!data) return [];
@@ -39,8 +51,25 @@ export default function AEDPage() {
       );
     }
 
+    if (selectedCategory && maxWaitTime > 0) {
+      filtered = filtered.filter((hospital) => {
+        switch (selectedCategory) {
+          case "t1":
+            return hospital.t1wt.includes("搶救") || (hospital.t1p50Minutes && hospital.t1p50Minutes > maxWaitTime);
+          case "t2":
+            return hospital.t2wt.includes("搶救") || (hospital.t2p50Minutes && hospital.t2p50Minutes > maxWaitTime);
+          case "t3":
+            return hospital.t3p50Minutes > maxWaitTime;
+          case "t45":
+            return hospital.t45p50Minutes > maxWaitTime;
+          default:
+            return true;
+        }
+      });
+    }
+
     return filtered;
-  }, [data, searchTerm, showCriticalOnly, showHighWaitTime]);
+  }, [data, searchTerm, showCriticalOnly, showHighWaitTime, selectedCategory, maxWaitTime]);
 
   if (isLoading) {
     return (
@@ -68,6 +97,13 @@ export default function AEDPage() {
 
   if (!data) return null;
 
+  const maxWaitTimeValue = Math.max(...data.waitTime.map(h => h.t45p50Minutes || 0));
+
+  // Set default maxWaitTime to max if not set
+  if (maxWaitTime === 0 && maxWaitTimeValue > 0) {
+    setMaxWaitTime(maxWaitTimeValue);
+  }
+
   return (
     <div className="flex flex-col">
       <Header
@@ -87,28 +123,55 @@ export default function AEDPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Search and Filters */}
-            <div className="flex flex-col md:flex-row gap-4">
-              {/* Search Box */}
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="搜尋醫院名稱..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg border border-input bg-background px-10 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                />
-                {searchTerm && (
-                  <button
-                    onClick={() => setSearchTerm("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col md:flex-row gap-4">
+                {/* Search Box */}
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    type="text"
+                    placeholder="搜尋醫院名稱..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="pl-10"
+                  />
+                  {searchTerm && (
+                    <button
+                      onClick={() => setSearchTerm("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                {/* Category and Time Filter */}
+                <div className="flex items-center gap-2">
+                  <Select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    className="w-32"
                   >
-                    ✕
-                  </button>
-                )}
+                    <SelectItem value="">類別</SelectItem>
+                    <SelectItem value="t1">T1</SelectItem>
+                    <SelectItem value="t2">T2</SelectItem>
+                    <SelectItem value="t3">T3</SelectItem>
+                    <SelectItem value="t45">T4-5</SelectItem>
+                  </Select>
+                  <div className="flex items-center gap-2">
+                    <Slider
+                      min={0}
+                      max={maxWaitTimeValue}
+                      value={maxWaitTime}
+                      onValueChange={setMaxWaitTime}
+                      className="w-40"
+                    />
+                    <span className="text-sm text-muted-foreground w-12 text-right">{maxWaitTime} 分</span>
+                  </div>
+                </div>
               </div>
 
-              {/* Filters */}
+              {/* Other Filters */}
               <div className="flex items-center gap-4">
                 <div className="flex items-center space-x-2">
                   <Checkbox
@@ -137,8 +200,8 @@ export default function AEDPage() {
                     長等候時間
                   </Label>
                 </div>
+                </div>
               </div>
-            </div>
 
             {/* Results Count */}
             <div className="text-sm text-muted-foreground">

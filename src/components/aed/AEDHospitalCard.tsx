@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/chip";
 import type { ParsedAEDData } from "@/types/aed";
 import { getWaitTimeSeverity } from "@/lib/utils";
 import { Building2 } from "lucide-react";
@@ -63,9 +63,9 @@ export function AEDHospitalCard({ hospital }: AEDHospitalCardProps) {
         <div className="flex-1">
           <CardTitle className="text-base">{hospital.hospName}</CardTitle>
           {isCritical && (
-            <Badge variant="critical" className="mt-1">
+            <Chip variant="critical" className="mt-1">
               多名病人搶救中
-            </Badge>
+            </Chip>
           )}
         </div>
       </CardHeader>
@@ -73,45 +73,45 @@ export function AEDHospitalCard({ hospital }: AEDHospitalCardProps) {
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div className="space-y-1">
             <p className="text-muted-foreground">第三類(中位數)</p>
-            <Badge
+            <Chip
               variant={getSeverityBadgeVariant(
                 getWaitTimeSeverity(hospital.t3p50Minutes)
               )}
             >
               {hospital.t3p50}
-            </Badge>
+            </Chip>
           </div>
           <div className="space-y-1">
             <p className="text-muted-foreground">第三類(95%)</p>
-            <Badge
+            <Chip
               variant={getSeverityBadgeVariant(
                 getWaitTimeSeverity(hospital.t3p95Minutes)
               )}
             >
               {hospital.t3p95}
-            </Badge>
+            </Chip>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div className="space-y-1">
             <p className="text-muted-foreground">第四五類(中位數)</p>
-            <Badge
+            <Chip
               variant={getSeverityBadgeVariant(
                 getWaitTimeSeverity(hospital.t45p50Minutes)
               )}
             >
               {hospital.t45p50}
-            </Badge>
+            </Chip>
           </div>
           <div className="space-y-1">
             <p className="text-muted-foreground">第四五類(95%)</p>
-            <Badge
+            <Chip
               variant={getSeverityBadgeVariant(
                 getWaitTimeSeverity(hospital.t45p95Minutes)
               )}
             >
               {hospital.t45p95}
-            </Badge>
+            </Chip>
           </div>
         </div>
       </CardContent>

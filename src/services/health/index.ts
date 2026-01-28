@@ -1,0 +1,1 @@
+export { InpatientService } from './inpatientService';

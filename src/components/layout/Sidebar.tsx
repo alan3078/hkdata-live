@@ -63,7 +63,7 @@ const navItems: NavItem[] = [
         title: "醫療服務監測",
         items: [
           { title: "急症室等候時間", href: "/health/aed", icon: faHeartbeat },
-          { title: "住院服務量", icon: faChartLine },
+          { title: "住院服務量", href: "/health/inpatient", icon: faChartLine },
         ],
       },
       {

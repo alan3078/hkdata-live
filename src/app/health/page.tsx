@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Activity, BarChart3, Stethoscope, ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import { useAEDData } from "@/hooks/useAEDData";
-import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/chip";
 
 const healthNav = [
   {
@@ -121,7 +121,7 @@ export default function HealthCategoryPage() {
                           className="flex items-center justify-between rounded-lg border px-3 py-2 text-muted-foreground"
                         >
                           <span>{item.label}</span>
-                          <Badge variant="secondary">即將推出</Badge>
+                          <Chip variant="secondary">即將推出</Chip>
                         </div>
                       )
                     ))}

@@ -2,7 +2,7 @@
 
 import { Header } from "@/components/layout/Header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Chip } from "@/components/ui/chip";
 import { Database, ExternalLink, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -50,9 +50,9 @@ export default function DataSourcesPage() {
                       <CardDescription>{source.description}</CardDescription>
                     </div>
                   </div>
-                  <Badge variant={source.status === "active" ? "success" : "secondary"}>
+                  <Chip variant={source.status === "active" ? "success" : "secondary"}>
                     {source.status === "active" ? "運作中" : "停用"}
-                  </Badge>
+                  </Chip>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -78,9 +78,9 @@ export default function DataSourcesPage() {
                   <p className="text-sm font-medium">數據欄位</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {source.fields.map((field) => (
-                      <Badge key={field} variant="outline">
+                      <Chip key={field} variant="outline">
                         {field}
-                      </Badge>
+                      </Chip>
                     ))}
                   </div>
                 </div>
