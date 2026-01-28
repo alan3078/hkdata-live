@@ -9,7 +9,7 @@ import { Select, SelectItem } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { useAEDData } from "@/hooks/useAEDData";
 import { AlertCircle, Loader2, Search } from "lucide-react";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 
@@ -20,13 +20,6 @@ export default function AEDPage() {
   const [showHighWaitTime, setShowHighWaitTime] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [maxWaitTime, setMaxWaitTime] = useState(0);
-
-  useEffect(() => {
-    if (data) {
-      const maxVal = Math.max(...data.waitTime.map(h => h.t45p50Minutes || 0));
-      setMaxWaitTime(maxVal);
-    }
-  }, [data]);
 
   const filteredData = useMemo(() => {
     if (!data) return [];
@@ -47,7 +40,7 @@ export default function AEDPage() {
 
     if (showHighWaitTime) {
       filtered = filtered.filter(
-        (hospital) => hospital.t3p50Minutes > 120 || hospital.t45p50Minutes > 180
+        (hospital) => (hospital.t3p50Minutes ?? 0) > 120 || (hospital.t45p50Minutes ?? 0) > 180
       );
     }
 
@@ -55,13 +48,15 @@ export default function AEDPage() {
       filtered = filtered.filter((hospital) => {
         switch (selectedCategory) {
           case "t1":
-            return hospital.t1wt.includes("搶救") || (hospital.t1p50Minutes && hospital.t1p50Minutes > maxWaitTime);
+            // For T1 we only have status text (e.g., 搶救). No numeric median available.
+            return hospital.t1wt.includes("搶救");
           case "t2":
-            return hospital.t2wt.includes("搶救") || (hospital.t2p50Minutes && hospital.t2p50Minutes > maxWaitTime);
+            // For T2 we only have status text (e.g., 搶救). No numeric median available.
+            return hospital.t2wt.includes("搶救");
           case "t3":
-            return hospital.t3p50Minutes > maxWaitTime;
+            return (hospital.t3p50Minutes ?? 0) > maxWaitTime;
           case "t45":
-            return hospital.t45p50Minutes > maxWaitTime;
+            return (hospital.t45p50Minutes ?? 0) > maxWaitTime;
           default:
             return true;
         }
@@ -98,11 +93,6 @@ export default function AEDPage() {
   if (!data) return null;
 
   const maxWaitTimeValue = Math.max(...data.waitTime.map(h => h.t45p50Minutes || 0));
-
-  // Set default maxWaitTime to max if not set
-  if (maxWaitTime === 0 && maxWaitTimeValue > 0) {
-    setMaxWaitTime(maxWaitTimeValue);
-  }
 
   return (
     <div className="flex flex-col">
@@ -162,11 +152,11 @@ export default function AEDPage() {
                     <Slider
                       min={0}
                       max={maxWaitTimeValue}
-                      value={maxWaitTime}
+                      value={maxWaitTime || maxWaitTimeValue}
                       onValueChange={setMaxWaitTime}
                       className="w-40"
                     />
-                    <span className="text-sm text-muted-foreground w-12 text-right">{maxWaitTime} 分</span>
+                    <span className="text-sm text-muted-foreground w-12 text-right">{(maxWaitTime || maxWaitTimeValue)} 分</span>
                   </div>
                 </div>
               </div>

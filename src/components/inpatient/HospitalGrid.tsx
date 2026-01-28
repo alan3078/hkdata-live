@@ -1,8 +1,8 @@
-import { HospitalBedData } from "@/types/inpatient";
+import { HospitalHistoricalData } from "@/types/inpatient";
 import { HospitalCard } from "./HospitalCard";
 
 interface HospitalGridProps {
-  data: HospitalBedData[];
+  data: HospitalHistoricalData[];
   loading: boolean;
 }
 

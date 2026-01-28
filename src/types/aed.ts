@@ -20,4 +20,9 @@ export interface ParsedAEDData extends AEDWaitTimeData {
   t3p95Minutes: number | null;
   t45p50Minutes: number | null;
   t45p95Minutes: number | null;
+  // Safe numeric fallbacks (0 when original is null) for filtering/sorting convenience
+  t3p50MinutesSafe: number;
+  t3p95MinutesSafe: number;
+  t45p50MinutesSafe: number;
+  t45p95MinutesSafe: number;
 }

@@ -47,38 +47,35 @@ export function AEDTable({ data }: AEDTableProps) {
     if (!sortField || !sortOrder) return data;
 
     return [...data].sort((a, b) => {
-      let aValue: number | string;
-      let bValue: number | string;
+      // For name sort use string compare; for numeric sorts coalesce nulls to 0
+      if (sortField === "name") {
+        return sortOrder === "asc"
+          ? a.hospName.localeCompare(b.hospName, "zh-HK")
+          : b.hospName.localeCompare(a.hospName, "zh-HK");
+      }
+
+      let aValue = 0;
+      let bValue = 0;
 
       switch (sortField) {
-        case "name":
-          aValue = a.hospName;
-          bValue = b.hospName;
-          break;
         case "t3p50":
-          aValue = a.t3p50Minutes;
-          bValue = b.t3p50Minutes;
+          aValue = a.t3p50Minutes ?? 0;
+          bValue = b.t3p50Minutes ?? 0;
           break;
         case "t3p95":
-          aValue = a.t3p95Minutes;
-          bValue = b.t3p95Minutes;
+          aValue = a.t3p95Minutes ?? 0;
+          bValue = b.t3p95Minutes ?? 0;
           break;
         case "t45p50":
-          aValue = a.t45p50Minutes;
-          bValue = b.t45p50Minutes;
+          aValue = a.t45p50Minutes ?? 0;
+          bValue = b.t45p50Minutes ?? 0;
           break;
         case "t45p95":
-          aValue = a.t45p95Minutes;
-          bValue = b.t45p95Minutes;
+          aValue = a.t45p95Minutes ?? 0;
+          bValue = b.t45p95Minutes ?? 0;
           break;
         default:
           return 0;
-      }
-
-      if (typeof aValue === "string" && typeof bValue === "string") {
-        return sortOrder === "asc"
-          ? aValue.localeCompare(bValue, "zh-HK")
-          : bValue.localeCompare(aValue, "zh-HK");
       }
 
       return sortOrder === "asc" ? aValue - bValue : bValue - aValue;

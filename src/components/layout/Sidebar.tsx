@@ -132,10 +132,13 @@ export function Sidebar() {
     return false;
   };
 
-  const renderNavItem = (item: NavItem, isSubItem = false) => {
-    const hasSubItems = (item.subItems && item.subItems.length > 0) || (item.subGroups && item.subGroups.length > 0);
+  type NavEntry = NavItem | NavLeaf;
+
+  const renderNavItem = (item: NavEntry, isSubItem = false) => {
+    const navItem = item as NavItem;
+    const hasSubItems = (navItem.subItems && navItem.subItems.length > 0) || (navItem.subGroups && navItem.subGroups.length > 0);
     const isOpen = openCategories.includes(item.title);
-    const categoryActive = isCategoryActive(item);
+    const categoryActive = isCategoryActive(navItem);
     const active = isActive(item.href);
 
     if (hasSubItems && !collapsed) {
@@ -199,16 +202,16 @@ export function Sidebar() {
           )}
           {isOpen && (
             <div className="ml-4 mt-1 space-y-1">
-              {item.subItems &&
-                item.subItems.map((subItem) => renderNavItem(subItem, true))}
+              {navItem.subItems &&
+                navItem.subItems.map((subItem: NavLeaf) => renderNavItem(subItem, true))}
 
-              {item.subGroups &&
-                item.subGroups.map((group) => (
+              {navItem.subGroups &&
+                navItem.subGroups.map((group: NavGroup) => (
                   <div key={group.title} className="space-y-1">
                     <div className="px-1 py-1 text-xs font-semibold text-muted-foreground/80">
                       {group.title}
                     </div>
-                    {group.items.map((leaf) => (
+                    {group.items.map((leaf: NavLeaf) => (
                       leaf.href ? (
                         <Link
                           key={leaf.title}
